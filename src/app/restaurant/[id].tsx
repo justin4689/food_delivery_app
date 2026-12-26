@@ -12,9 +12,9 @@ import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { UnderlineTabs } from '@/components/ui/underline-tabs';
 import { Colors, Gutter, MaxContentWidth, Radius } from '@/constants/theme';
-import { dishes, menuSections } from '@/data/menu';
+import { getMenuSections, POPULAR } from '@/data/menu';
 import { getRestaurant } from '@/data/restaurants';
-import { reviews } from '@/data/reviews';
+import { getReviews } from '@/data/reviews';
 import { useOrders } from '@/store/orders';
 import { usePreferences } from '@/store/preferences';
 import { formatItems, formatPrice, formatShipping } from '@/utils/format';
@@ -23,8 +23,6 @@ const tabs = [
   { id: 'delivery', label: 'Delivery' },
   { id: 'review', label: 'Review' },
 ] as const;
-
-const popular = dishes.filter((dish) => dish.section === 'popular');
 
 export default function RestaurantScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -44,6 +42,8 @@ export default function RestaurantScreen() {
     );
   }
 
+  const sections = getMenuSections(restaurant.menu);
+  const popular = sections.find((section) => section.title === POPULAR)?.items ?? [];
   const favorite = favorites.includes(restaurant.id);
   const hasCart = restaurantId === restaurant.id && itemCount > 0;
 
@@ -54,8 +54,7 @@ export default function RestaurantScreen() {
         contentContainerStyle={{ paddingBottom: insets.bottom + (hasCart ? 90 : 24) }}>
         <Image
           source={restaurant.id === 'burger-king' ? require('@/assets/images/brands/burger-king-cover.png') : restaurant.cover}
-          contentFit={restaurant.coverColor ? 'contain' : 'cover'}
-          style={[styles.cover, { backgroundColor: restaurant.coverColor }]}
+          style={styles.cover}
         />
         <View style={styles.sheet}>
           <View style={styles.grabber} />
@@ -112,7 +111,7 @@ export default function RestaurantScreen() {
           {tab === 'delivery' ? (
             <>
               <AppText variant="section" style={styles.sectionTitle}>
-                Popular Items
+                {POPULAR}
               </AppText>
               <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.popular}>
                 {popular.map((dish) => (
@@ -140,26 +139,25 @@ export default function RestaurantScreen() {
                   </Link>
                 ))}
               </ScrollView>
-              {menuSections.map((section) => {
-                const items = dishes.filter((dish) => dish.section === section.id);
-                return (
-                  <View key={section.id} style={styles.section}>
+              {sections
+                .filter((section) => section.title !== POPULAR)
+                .map((section) => (
+                  <View key={section.title} style={styles.section}>
                     <AppText variant="section">{section.title}</AppText>
-                    {items.map((dish, index) => (
+                    {section.items.map((dish, index) => (
                       <DishRow
                         key={dish.id}
                         dish={dish}
                         restaurantId={restaurant.id}
-                        last={index === items.length - 1}
+                        last={index === section.items.length - 1}
                       />
                     ))}
                   </View>
-                );
-              })}
+                ))}
             </>
           ) : (
             <View style={styles.reviews}>
-              {reviews.map((review) => (
+              {getReviews(restaurant.id).map((review) => (
                 <ReviewItem key={review.id} review={review} />
               ))}
             </View>

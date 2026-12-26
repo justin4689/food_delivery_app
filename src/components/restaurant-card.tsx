@@ -64,8 +64,7 @@ export function RestaurantCard({ restaurant, compact }: RestaurantCardProps) {
         style={compact ? styles.compact : null}>
         <Image
           source={restaurant.cover}
-          contentFit={restaurant.coverColor ? 'contain' : 'cover'}
-          style={[styles.cover, compact ? styles.coverCompact : null, { backgroundColor: restaurant.coverColor }]}
+          style={[styles.cover, compact ? styles.coverCompact : null]}
         />
         <VerifiedName name={restaurant.name} />
         <StatusLine open={restaurant.open} details={compact ? [restaurant.address] : restaurant.tags} />

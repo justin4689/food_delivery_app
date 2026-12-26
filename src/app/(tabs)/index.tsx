@@ -1,9 +1,9 @@
 import { router } from 'expo-router';
-import { useState } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 
 import { BestPartners } from '@/components/best-partners';
 import { CategoryList } from '@/components/category-list';
+import { FilterSummary } from '@/components/filter-summary';
 import { HomeHeader } from '@/components/home-header';
 import { RestaurantCard } from '@/components/restaurant-card';
 import { AppText } from '@/components/ui/app-text';
@@ -11,32 +11,20 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { UnderlineTabs } from '@/components/ui/underline-tabs';
 import { CardMargin, Colors, MaxContentWidth, TabBarSpace } from '@/constants/theme';
-import { restaurants, type Restaurant } from '@/data/restaurants';
-import { applyFilters, MAX_DELIVERY_FEE, usePreferences } from '@/store/preferences';
+import { restaurants } from '@/data/restaurants';
+import { applyFilters, defaultFilters, usePreferences, type SortId } from '@/store/preferences';
 
-const lists = [
+// Shortcuts to the "Sort by" choices of the filter screen.
+const lists: { id: SortId; label: string }[] = [
   { id: 'nearby', label: 'Nearby' },
-  { id: 'sales', label: 'Sales' },
-  { id: 'rate', label: 'Rate' },
-  { id: 'fast', label: 'Fast' },
-] as const;
-
-type ListId = (typeof lists)[number]['id'];
-
-const compare: Record<ListId, (a: Restaurant, b: Restaurant) => number> = {
-  nearby: (a, b) => a.distanceKm - b.distanceKm,
-  sales: () => 0,
-  rate: (a, b) => b.rating - a.rating,
-  fast: (a, b) => a.minutes - b.minutes,
-};
+  { id: 'deals', label: 'Sales' },
+  { id: 'popular', label: 'Rate' },
+  { id: 'fastest', label: 'Fast' },
+];
 
 export default function HomeScreen() {
   const { filters, setFilters } = usePreferences();
-  const [list, setList] = useState<ListId | null>(null);
-
-  // Until a tab is pressed, the order chosen in the filters wins.
-  const filtered = applyFilters(restaurants, filters).filter((item) => list !== 'sales' || item.discount);
-  const visible = list ? filtered.toSorted(compare[list]) : filtered;
+  const visible = applyFilters(restaurants, filters);
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
@@ -46,10 +34,17 @@ export default function HomeScreen() {
           <CategoryList value={filters.category} onChange={(category) => setFilters({ ...filters, category })} />
         </Card>
 
+        <FilterSummary />
+
         <BestPartners />
 
         <Card>
-          <UnderlineTabs tabs={lists} value={list ?? 'nearby'} onChange={setList} style={styles.tabs} />
+          <UnderlineTabs
+            tabs={lists}
+            value={filters.sort}
+            onChange={(sort) => setFilters({ ...filters, sort })}
+            style={styles.tabs}
+          />
           {visible.map((restaurant, index) => (
             <View key={restaurant.id} style={[styles.item, index > 0 ? styles.separator : null]}>
               <RestaurantCard restaurant={restaurant} />
@@ -60,14 +55,7 @@ export default function HomeScreen() {
               <AppText variant="body" center>
                 No restaurant matches your filters.
               </AppText>
-              <Button
-                title="Reset filters"
-                variant="secondary"
-                onPress={() => {
-                  setList(null);
-                  setFilters({ category: null, sort: 'recommended', maxDeliveryFee: MAX_DELIVERY_FEE });
-                }}
-              />
+              <Button title="Reset filters" variant="secondary" onPress={() => setFilters(defaultFilters)} />
             </View>
           ) : null}
         </Card>

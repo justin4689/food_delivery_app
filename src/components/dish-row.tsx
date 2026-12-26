@@ -10,9 +10,9 @@ import type { Dish } from '@/data/menu';
 import { usePreferences } from '@/store/preferences';
 import { formatPrice } from '@/utils/format';
 
-type DishRowProps = { dish: Dish; restaurantId: string; last?: boolean };
+type DishRowProps = { dish: Dish; restaurantId: string; restaurantName?: string; last?: boolean };
 
-export function DishRow({ dish, restaurantId, last }: DishRowProps) {
+export function DishRow({ dish, restaurantId, restaurantName, last }: DishRowProps) {
   const { favorites, toggleFavorite } = usePreferences();
   const favorite = favorites.includes(dish.id);
   return (
@@ -33,7 +33,9 @@ export function DishRow({ dish, restaurantId, last }: DishRowProps) {
                 {formatPrice(dish.price)}
               </AppText>
               <Dot />
-              <AppText variant="caption">{dish.kind}</AppText>
+              <AppText variant="caption" numberOfLines={1} style={styles.shrink}>
+                {restaurantName ?? dish.kind}
+              </AppText>
             </View>
           </View>
         </Pressable>
@@ -56,5 +58,6 @@ const styles = StyleSheet.create({
   main: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 16 },
   image: { width: 80, height: 80, borderRadius: Radius.card },
   texts: { flex: 1, gap: 8 },
+  shrink: { flexShrink: 1 },
   infos: { flexDirection: 'row', alignItems: 'center', gap: 8 },
 });

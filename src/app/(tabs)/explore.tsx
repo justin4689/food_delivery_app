@@ -3,27 +3,33 @@ import { Link } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 
 import { BestPartners } from '@/components/best-partners';
+import { FilterSummary } from '@/components/filter-summary';
 import { HomeHeader } from '@/components/home-header';
 import { StatusLine, VerifiedName } from '@/components/restaurant-card';
 import { CardMargin, Colors, MaxContentWidth, Radius, TabBarSpace } from '@/constants/theme';
 import { restaurants } from '@/data/restaurants';
-
-const brands = restaurants.filter((restaurant) => restaurant.tile);
+import { applyFilters, usePreferences } from '@/store/preferences';
 
 export default function ExploreScreen() {
+  const { filters } = usePreferences();
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content} showsVerticalScrollIndicator={false}>
       <HomeHeader />
       <View style={styles.cards}>
+        <FilterSummary />
         <BestPartners />
         <View style={styles.grid}>
-          {brands.map((restaurant) => (
+          {applyFilters(restaurants, filters).map((restaurant) => (
             <Link
               key={restaurant.id}
               href={{ pathname: '/restaurant/[id]', params: { id: restaurant.id } }}
               asChild>
-              <Pressable accessibilityRole="button" accessibilityLabel={restaurant.name} style={styles.brand}>
-                <Image source={restaurant.tile} style={styles.tile} />
+              <Pressable
+                testID={`explore-${restaurant.id}`}
+                accessibilityRole="button"
+                accessibilityLabel={restaurant.name}
+                style={styles.brand}>
+                <Image source={restaurant.tile ?? restaurant.cover} style={styles.tile} />
                 <VerifiedName name={restaurant.name} />
                 <StatusLine open={restaurant.open} details={[restaurant.kind]} />
               </Pressable>

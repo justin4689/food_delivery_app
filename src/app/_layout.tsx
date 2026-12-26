@@ -53,7 +53,7 @@ function RootNavigator() {
             contentStyle: { backgroundColor: 'transparent' },
           }}
         />
-        <Stack.Screen name="partners" options={{ presentation: 'modal' }} />
+        <Stack.Screen name="partners" />
         <Stack.Screen name="restaurant/[id]" />
         <Stack.Screen name="dish/[id]" options={{ presentation: 'modal' }} />
         <Stack.Screen name="checkout" />

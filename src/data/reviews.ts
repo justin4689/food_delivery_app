@@ -1,5 +1,7 @@
 import type { ImageProps } from 'expo-image';
 
+import { restaurants } from '@/data/restaurants';
+
 export type Review = {
   id: string;
   author: string;
@@ -12,7 +14,7 @@ export type Review = {
   morePhotos?: number;
 };
 
-export const reviews: Review[] = [
+const reviews: Review[] = [
   {
     id: 'eleanor',
     author: 'Eleanor Summers',
@@ -57,4 +59,46 @@ export const reviews: Review[] = [
     text: 'I popped in for a late lunch on Friday after a long morning working. The service was slow and the food was cold. I will not be returning.',
     likes: 99,
   },
+  {
+    id: 'marcus',
+    author: 'Marcus Hill',
+    avatar: require('@/assets/images/people/marcus.png'),
+    date: 'Yesterday, 12:05',
+    stars: 4,
+    text: 'Arrived ten minutes early and still hot. The portion was generous, I will order again.',
+    likes: 45,
+  },
+  {
+    id: 'nina',
+    author: 'Nina Lopez',
+    avatar: require('@/assets/images/people/nina.png'),
+    date: 'Monday, 20:31',
+    stars: 5,
+    text: 'My favorite place in the area. The staff is friendly and the order is always right.',
+    likes: 87,
+  },
+  {
+    id: 'marcus-2',
+    author: 'Marcus Hill',
+    avatar: require('@/assets/images/people/marcus.png'),
+    date: 'Sunday, 19:22',
+    stars: 3,
+    text: 'Good taste, but one drink was missing. Support answered quickly.',
+    likes: 12,
+  },
+  {
+    id: 'nina-2',
+    author: 'Nina Lopez',
+    avatar: require('@/assets/images/people/nina.png'),
+    date: 'Saturday, 13:48',
+    stars: 4,
+    text: 'Fresh, well packed and fairly priced. A bit busy at lunch time.',
+    likes: 26,
+  },
 ];
+
+/** Demo data: each restaurant shows a different part of the same list. */
+export function getReviews(restaurantId: string) {
+  const start = restaurants.findIndex((restaurant) => restaurant.id === restaurantId);
+  return Array.from({ length: 5 }, (_, index) => reviews[(Math.max(start, 0) + index) % reviews.length]);
+}

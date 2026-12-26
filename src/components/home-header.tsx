@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText } from '@/components/ui/app-text';
 import { Icon } from '@/components/ui/icon';
 import { Colors, Gutter, Radius } from '@/constants/theme';
+import { describeFilters, usePreferences } from '@/store/preferences';
 import { useSession } from '@/store/session';
 
 /** Looks like the search field of the kit and opens the search screen. */
@@ -32,6 +33,7 @@ type HomeHeaderProps = {
 export function HomeHeader({ onFilterPress, children }: HomeHeaderProps) {
   const insets = useSafeAreaInsets();
   const { address } = useSession();
+  const activeCount = describeFilters(usePreferences().filters).length;
   return (
     <View style={[styles.header, { paddingTop: insets.top + 8 }]}>
       <View style={styles.gutter}>
@@ -56,13 +58,20 @@ export function HomeHeader({ onFilterPress, children }: HomeHeaderProps) {
           <Pressable
             testID="open-filter"
             accessibilityRole="button"
-            accessibilityLabel="Filter"
+            accessibilityLabel={activeCount ? `Filter, ${activeCount} active` : 'Filter'}
             onPress={onFilterPress ?? (() => router.push('/filter'))}
             style={styles.filter}>
             <Icon name="filter" />
             <AppText variant="caption" color={Colors.ink}>
               Filter
             </AppText>
+            {activeCount ? (
+              <View style={styles.badge}>
+                <AppText variant="caption" color={Colors.surface}>
+                  {activeCount}
+                </AppText>
+              </View>
+            ) : null}
           </Pressable>
         </View>
       </View>
@@ -113,6 +122,15 @@ const styles = StyleSheet.create({
     borderRadius: Radius.field,
     borderCurve: 'continuous',
     backgroundColor: Colors.background,
+  },
+  badge: {
+    minWidth: 20,
+    height: 20,
+    marginLeft: 4,
+    borderRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: Colors.primary,
   },
   grabber: {
     alignSelf: 'center',

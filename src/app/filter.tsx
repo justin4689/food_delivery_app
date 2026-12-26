@@ -10,8 +10,16 @@ import { Button } from '@/components/ui/button';
 import { Icon } from '@/components/ui/icon';
 import { UnderlineTabs } from '@/components/ui/underline-tabs';
 import { Colors, Gutter, Radius } from '@/constants/theme';
-import { MAX_DELIVERY_FEE, usePreferences, type SortId } from '@/store/preferences';
-import { formatPrice } from '@/utils/format';
+import { restaurants } from '@/data/restaurants';
+import {
+  applyFilters,
+  defaultFilters,
+  describeFilters,
+  MAX_DELIVERY_FEE,
+  sorts,
+  usePreferences,
+} from '@/store/preferences';
+import { formatPrice, formatRestaurants } from '@/utils/format';
 
 const tabs = [
   { id: 'category', label: 'Category' },
@@ -19,16 +27,11 @@ const tabs = [
   { id: 'price', label: 'Price' },
 ] as const;
 
-const sorts = [
-  { id: 'recommended', label: 'Recommended', icon: 'bookmark' },
-  { id: 'fastest', label: 'Fastest Delivery', icon: 'clock' },
-  { id: 'popular', label: 'Most Popular', icon: 'flame' },
-] as const satisfies readonly { id: SortId; label: string; icon: string }[];
-
 export default function FilterScreen() {
   const { filters, setFilters } = usePreferences();
   const [draft, setDraft] = useState(filters);
   const [tab, setTab] = useState<(typeof tabs)[number]['id']>('category');
+  const count = applyFilters(restaurants, draft).length;
 
   const complete = () => {
     setFilters(draft);
@@ -56,6 +59,7 @@ export default function FilterScreen() {
                 return (
                   <Pressable
                     key={sort.id}
+                    testID={`sort-${sort.id}`}
                     accessibilityRole="radio"
                     accessibilityState={{ checked: selected }}
                     onPress={() => setDraft({ ...draft, sort: sort.id })}
@@ -88,7 +92,23 @@ export default function FilterScreen() {
               </View>
             </View>
           ) : null}
-          <Button testID="filter-complete" title="Complete" onPress={complete} />
+          <View style={styles.actions}>
+            {describeFilters(draft).length > 0 ? (
+              <Button
+                testID="filter-reset"
+                title="Reset"
+                variant="secondary"
+                onPress={() => setDraft(defaultFilters)}
+              />
+            ) : null}
+            <Button
+              testID="filter-complete"
+              title={count > 0 ? `Show ${formatRestaurants(count)}` : 'No restaurant matches'}
+              disabled={count === 0}
+              onPress={complete}
+              style={styles.flex}
+            />
+          </View>
         </View>
       </HomeHeader>
       <Pressable
@@ -107,7 +127,8 @@ const styles = StyleSheet.create({
   rule: { height: 1, marginTop: 24, backgroundColor: Colors.line },
   panel: { paddingHorizontal: Gutter },
   categories: { marginHorizontal: -Gutter },
-  sorts: { gap: 24, paddingVertical: 24 },
+  actions: { flexDirection: 'row', gap: 12 },
+  sorts: { gap: 10, paddingVertical: 20 },
   sort: {
     height: 44,
     paddingHorizontal: 12,
