@@ -1,56 +1,40 @@
-# Welcome to your Expo app 👋
+# Cook – Food delivery app
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A food delivery app for iOS and Android, built with Expo and React Native.
 
-## Get started
+![Home, restaurant and order tracking screens](docs/cover.jpg)
 
-1. Install dependencies
+▶️ [Watch the demo video](docs/demo.mp4) · [See all screenshots](docs/screenshots)
 
-   ```bash
-   npm install
-   ```
+## Features
 
-2. Start the app
+- Onboarding, sign in, sign up and password reset screens
+- 21 restaurants and 50 dishes, with a menu for each type of food
+- Search across restaurants and dishes
+- Filters by category, sort order and delivery fee, shared by every list
+- Cart with sizes, quantities and a voucher
+- Checkout, order tracking, history, re-order and ratings
+- Profile, favorites and payment methods
 
-   ```bash
-   npx expo start
-   ```
+This is a front-end demo: the data is fake and kept in memory. There is no backend, no real payment and any email and password can sign in.
 
-In the output, you'll find options to open the app in a
+## Built with
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- Expo SDK 58, React Native and TypeScript
+- Expo Router for navigation
+- React Context for state
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Run it
 
 ```bash
-npm run reset-project
+npm install
+npx expo start
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Then press `i` for the iOS simulator or `a` for Android. So far the app has been tested on the iOS simulator only.
 
-### Other setup steps
+## Credits
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+- Design: [Cook – Food & Drink Delivery Mobile App UI Kit](https://www.figma.com/design/7WgDyYJpR7ExJivCVBFevd/), from Figma Community
+- Extra photos: Wikimedia Commons, listed in [CREDITS.md](assets/images/CREDITS.md)
+- Brand names and logos belong to their owners and are only used as sample content
