@@ -35,7 +35,7 @@ export const categories = [
   { id: 'burger', name: 'Burgers', icon: 'burger' },
   // The kit has no illustration for these two, so they use a photo.
   { id: 'chicken', name: 'Chicken', photo: require('@/assets/images/food/chicken-bbq.png') },
-  { id: 'coffee', name: 'Coffee', photo: require('@/assets/images/dishes/latte.jpg') },
+  { id: 'coffee', name: 'Coffee', photo: require('@/assets/images/dishes/cappuccino.jpg') },
 ] as const satisfies readonly Category[];
 
 export const restaurants: Restaurant[] = [
@@ -300,7 +300,6 @@ export const restaurants: Restaurant[] = [
     deliveryFee: 2.5,
     discount: false,
     cover: require('@/assets/images/covers/napoli.jpg'),
-    tile: require('@/assets/images/dishes/pizza-margherita.jpg'),
   },
   {
     id: 'pizza-mia',
@@ -317,7 +316,6 @@ export const restaurants: Restaurant[] = [
     deliveryFee: 0,
     discount: true,
     cover: require('@/assets/images/covers/pizza-mia.jpg'),
-    tile: require('@/assets/images/dishes/pizza-veggie.jpg'),
   },
   {
     id: 'fire-stone',
@@ -334,7 +332,6 @@ export const restaurants: Restaurant[] = [
     deliveryFee: 9,
     discount: false,
     cover: require('@/assets/images/covers/fire-stone.jpg'),
-    tile: require('@/assets/images/dishes/pizza-pepperoni.jpg'),
   },
   {
     id: 'club-corner',
@@ -351,7 +348,6 @@ export const restaurants: Restaurant[] = [
     deliveryFee: 1.5,
     discount: true,
     cover: require('@/assets/images/covers/club-corner.jpg'),
-    tile: require('@/assets/images/dishes/club-sandwich.jpg'),
   },
   {
     id: 'pulled-and-co',
