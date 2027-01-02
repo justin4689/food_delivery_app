@@ -6,7 +6,9 @@ A food delivery app for iOS and Android, built with Expo and React Native.
 
 ![Home, restaurant and order tracking screens](docs/cover.jpg)
 
-▶️ [Watch the demo video](docs/demo.mp4) · [See all screenshots](docs/screenshots)
+[See all screenshots](docs/screenshots) · [Video file](docs/demo.mp4)
+
+https://github.com/user-attachments/assets/4d3e45ac-5b3b-484b-84af-0ed9f4d90534
 
 ## Features
 
